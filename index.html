@@ -70,6 +70,19 @@ h2{font-family:'Reem Kufi',sans-serif;font-weight:600;font-size:28px;color:var(-
 .tl div:after{content:"";position:absolute;right:57px;top:11px;width:11px;height:11px;border-radius:50%;background:var(--ivory);border:2px solid var(--gold)}
 .tl h4{font-weight:500;font-size:18px;margin-right:30px}
 .tl p{color:var(--mute);font-size:15px;margin-right:30px}
+/* couple + gallery */
+.couple-sec{background:linear-gradient(165deg,#f9e9ed,#f4dbe3);border-top:1px solid #eccfd6;border-bottom:1px solid #eccfd6}
+.couple{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.person{width:min(42vw,170px)}
+.person img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:90px 90px 16px 16px;border:1px solid var(--gold);box-shadow:0 0 0 5px var(--ivory),0 0 0 6px rgba(201,164,92,.55),0 16px 30px -18px rgba(74,42,69,.55)}
+.person .nm{font-family:'Reem Kufi';font-size:20px;color:var(--g);margin-top:10px;font-weight:600}
+.person .rl{font-size:13px;color:var(--mute)}
+.c-heart{color:var(--rose);font-size:24px;padding:0 2px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:660px;margin:auto}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:16px;border:1px solid var(--gold);box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(201,164,92,.5),0 12px 26px -18px rgba(74,42,69,.5);transition:transform .35s ease}
+.gal img:hover{transform:scale(1.03)}
+@media(min-width:640px){.gal{grid-template-columns:repeat(4,1fr)}.person{width:190px}}
+.p-note{font-size:13px;color:var(--mute);margin-top:22px}
 /* rsvp */
 .rsvp{background:linear-gradient(160deg,var(--g),var(--g2));color:var(--ivory)}
 .rsvp h2{color:var(--gold2)}.rsvp .sub{color:rgba(251,247,238,.75)}
@@ -189,6 +202,19 @@ body.go #mute{display:flex}
   </div>
 </section>
 
+<section class="couple-sec">
+  <div class="wrap reveal">
+    <h2>العريس والعروسة</h2>
+    <p class="sub">قلبان اجتمعا على الحب</p>
+    <div class="couple">
+      <div class="person"><img src="images/groom.svg" alt="صورة العريس" loading="lazy"><div class="nm">أحمد</div><div class="rl">العريس</div></div>
+      <div class="c-heart">&#10084;</div>
+      <div class="person"><img src="images/bride.svg" alt="صورة العروس" loading="lazy"><div class="nm">سارة</div><div class="rl">العروس</div></div>
+    </div>
+    <p class="p-note">الصور الحالية مؤقتة لحين إضافة صور العروسين</p>
+  </div>
+</section>
+
 <section class="alt">
   <div class="wrap reveal">
     <h2>باقي على الفرحة</h2>
@@ -225,6 +251,20 @@ body.go #mute{display:flex}
       <div><time>9:00</time><span><h4>حفل العشاء</h4><p>بوفيه مفتوح</p></span></div>
       <div><time>10:30</time><span><h4>التورتة والتصوير</h4><p>صور تذكارية مع العروسين</p></span></div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <h2>من لحظاتنا</h2>
+    <p class="sub">ذكريات نحب مشاركتها معكم</p>
+    <div class="gal">
+      <img src="images/photo-1.svg" alt="صورة تذكارية ١" loading="lazy">
+      <img src="images/photo-2.svg" alt="صورة تذكارية ٢" loading="lazy">
+      <img src="images/photo-3.svg" alt="صورة تذكارية ٣" loading="lazy">
+      <img src="images/photo-4.svg" alt="صورة تذكارية ٤" loading="lazy">
+    </div>
+    <p class="p-note">صور مؤقتة قابلة للاستبدال</p>
   </div>
 </section>
 
