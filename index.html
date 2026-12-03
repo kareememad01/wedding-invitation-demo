@@ -154,10 +154,13 @@ h2{background:linear-gradient(90deg,var(--g),#9a6a92);-webkit-background-clip:te
 .balloon{position:fixed;bottom:-80px;width:34px;height:44px;border-radius:50% 50% 48% 48%;opacity:.0;z-index:140;pointer-events:none;animation:bal linear forwards}
 .balloon:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:40px;background:rgba(255,255,255,.5)}
 @keyframes bal{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.85}100%{transform:translateY(-115vh) translateX(var(--dx));opacity:0}}
+#mute{position:fixed;bottom:14px;left:14px;z-index:160;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(52,27,49,.78);color:var(--gold2);font-size:19px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+body.go #mute{display:flex}
 </style>
 </head>
 <body class="lock">
 <canvas id="fx"></canvas>
+<button id="mute" type="button" aria-label="كتم الصوت">&#128266;</button>
 <div id="intro">
   <div class="curtain cl"></div><div class="curtain cr"></div>
   <div class="who">أحمد &amp; سارة</div>
@@ -295,6 +298,24 @@ const _g2=go.onclick;
 go.onclick=()=>{const nm=(document.getElementById('n').value||'').trim()||'ضيف';const cnt=document.getElementById('c').value;
 const msg='السلام عليكم، أنا '+nm+' وأؤكد حضوري حفل زفاف أحمد وسارة يوم الجمعة ١٢ فبراير ٢٠٢٧. عدد الحضور: '+cnt;
 _g2();window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg),'_blank')};
+
+/* sound effects only (synthesized noise bursts, no music) */
+const sfx=(function(){let ac=null,muted=false,master=null,nb=null;window.__sfxCount=0;
+function init(){if(ac||RM)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.35;master.connect(ac.destination);
+const n=ac.sampleRate*1.5,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;nb=b}catch(e){ac=null}if(ac&&ac.state==='suspended')ac.resume()}
+function src(){const s=ac.createBufferSource();s.buffer=nb;return s}
+function boom(){if(!ac||muted)return;window.__sfxCount++;const t=ac.currentTime,s=src(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(120,t+.5);
+g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random()*.5,.7);
+for(let i=0;i<7;i++){const c=src(),h=ac.createBiquadFilter(),cg=ac.createGain(),tt=t+.12+Math.random()*.5;h.type='highpass';h.frequency.value=3500;cg.gain.setValueAtTime(.25,tt);cg.gain.exponentialRampToValueAtTime(.001,tt+.04);c.connect(h);h.connect(cg);cg.connect(master);c.start(tt,Math.random(),.05)}}
+function pop(){if(!ac||muted)return;window.__sfxCount++;const t=ac.currentTime,s=src(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=900+Math.random()*500;f.Q.value=.7;
+g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random(),.1)}
+return{init,boom,pop,state:()=>ac&&ac.state,toggle(){muted=!muted;return muted}}})();
+const _b0=burst;burst=function(x,y){_b0(x,y);sfx.boom()};
+const _bal0=balloons;balloons=function(){const before=document.querySelectorAll('.balloon').length;_bal0();
+document.querySelectorAll('.balloon').forEach((el,i)=>{if(i<before)return;setTimeout(()=>{if(!el.isConnected)return;const r=el.getBoundingClientRect();sfx.pop();if(!RM){confetti(r.left+17,r.top+20,18);go2()}el.remove()},1800+Math.random()*4200)})};
+const _op2=openInv;openInv=function(){sfx.init();_op2()};
+env.onclick=openInv;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openInv()};document.querySelector('#intro .tap').onclick=openInv;
+document.getElementById('mute').onclick=function(){const m=sfx.toggle();this.innerHTML=m?'&#128263;':'&#128266;'};
 </script>
 </body>
 </html>
