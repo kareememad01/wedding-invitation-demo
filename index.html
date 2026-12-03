@@ -231,7 +231,7 @@ h2{background:linear-gradient(90deg,var(--g),#2f7a68);-webkit-background-clip:te
     <p class="sub">يرجى تأكيد حضوركم قبل ٥ فبراير</p>
     <form id="f" onsubmit="return false">
       <input id="n" placeholder="الاسم" autocomplete="off">
-      <select id="c"><option>١ شخص</option><option>٢ أشخاص</option><option>٣ أشخاص</option><option>٤ أشخاص</option></select>
+      <select id="c"><option>شخص واحد</option><option>شخصان</option><option>٣ أشخاص</option><option>٤ أشخاص</option></select>
       <button class="btn" type="button" id="go">تأكيد الحضور</button>
     </form>
     <div class="thanks" id="t">شكرًا لك، سعدنا بتأكيدك<br><span style="font-size:16px;font-family:Tajawal;color:rgba(251,247,238,.75)">(نموذج تجريبي، لا يتم إرسال أي بيانات)</span></div>
@@ -257,7 +257,7 @@ setTimeout(()=>{document.body.classList.remove('lock');document.body.classList.a
 env.onclick=openInv;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openInv()};
 document.querySelector('#intro .tap').onclick=openInv;
 (function(){const sp=document.getElementById('sparks');for(let i=0;i<22;i++){const e=document.createElement('i');e.className='sp';e.style.cssText='right:'+(Math.random()*100)+'%;bottom:'+(Math.random()*60)+'%;animation-delay:'+(Math.random()*6)+'s;animation-duration:'+(5+Math.random()*4)+'s;width:'+(3+Math.random()*5)+'px;height:'+(3+Math.random()*5)+'px';sp.appendChild(e)}})();
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 go.onclick=()=>{f.style.display='none';t.style.display='block';t.classList.add('show')};
 
@@ -285,6 +285,9 @@ env.onclick=openInv;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openInv()}
 const hio=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting&&document.body.classList.contains('go')){show(3);hio.unobserve(x.target)}}),{threshold:.4});
 hio.observe(document.querySelector('.rsvp'));hio.observe(document.querySelector('footer'));
 const _g=go.onclick;go.onclick=()=>{_g();if(!RM){confetti(W*.5,H*.7,mob?120:180);go2();show(5)}};
+
+function revealAll(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.94){el.classList.add('in')}})}
+addEventListener('scroll',revealAll,{passive:true});addEventListener('load',revealAll);setTimeout(revealAll,1500);
 </script>
 </body>
 </html>
