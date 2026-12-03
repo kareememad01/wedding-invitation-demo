@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fdf3f2"/><stop offset="1" stop-color="#f0d0dd"/></linearGradient></defs>
+<rect width="900" height="1200" fill="url(#g)"/>
+<rect x="20" y="20" width="860" height="1160" fill="none" stroke="#c9a45c" stroke-width="3"/>
+<rect x="32" y="32" width="836" height="1136" fill="none" stroke="#c9a45c" stroke-width="1"/>
+<circle cx="372.0" cy="386.0" r="78.0" fill="#e9b9c9" stroke="#c9a45c" stroke-width="5"/><circle cx="528.0" cy="386.0" r="78.0" fill="#e9b9c9" stroke="#c9a45c" stroke-width="5"/><polygon points="304.14,428.9 595.86,428.9 450,656.0" fill="#e9b9c9"/><path d="M 304.14,428.9 L 450,656.0 L 595.86,428.9" fill="none" stroke="#c9a45c" stroke-width="5"/><polygon points="450.0,345.0 454.0,361.0 470.0,365.0 454.0,369.0 450.0,385.0 446.0,369.0 430.0,365.0 446.0,361.0" fill="#c9a45c"/><polygon points="615.0,607.0 617.6,617.4 628.0,620.0 617.6,622.6 615.0,633.0 612.4,622.6 602.0,620.0 612.4,617.4" fill="#c9a45c"/><polygon points="290.0,587.0 292.6,597.4 303.0,600.0 292.6,602.6 290.0,613.0 287.4,602.6 277.0,600.0 287.4,597.4" fill="#c9a45c"/>
+<text x="450.0" y="945.0" font-family="'Noto Sans Arabic','Traditional Arabic',sans-serif" font-size="46" font-weight="600" fill="#8a5578" text-anchor="middle" direction="rtl">صورة العروس</text>
+</svg>
